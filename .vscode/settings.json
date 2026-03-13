@@ -1,0 +1,33 @@
+{
+    // Ruff as the default formatter for Python
+    "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+            "source.fixAll.ruff": "explicit",
+            "source.organizeImports.ruff": "explicit"
+        }
+    },
+
+    // Disable the built-in Python formatter to avoid conflicts
+    "python.formatting.provider": "none",
+
+    // Use the project's installed binaries instead of the bundled ones
+    "ruff.importStrategy": "fromEnvironment",
+    "mypy-type-checker.importStrategy": "fromEnvironment",
+
+    // Tests
+    "python.testing.pytestArgs": [
+        "tests",
+        "-s",
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true,
+
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+    "python.terminal.activateEnvInTerminal": true,
+    "python.analysis.importFormat": "relative",
+    // Esta es la clave para que VS Code no intente usar pip por su cuenta
+    "python.locatorPythonPath": "${workspaceFolder}/.venv",
+    "python.analysis.extraPaths": ["${workspaceFolder}/src"]
+}
